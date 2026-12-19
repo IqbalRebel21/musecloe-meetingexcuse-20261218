@@ -1,42 +1,34 @@
-[![make.fun bounty](https://make.fun/badge/u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65.svg)](https://make.fun/bounty/u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65)
-[![rank](https://make.fun/badge/u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65/IqbalRebel21/musecloe-meetingexcuse-20261218/rank.svg)](https://make.fun/bounty/u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65)
-[![reward](https://make.fun/badge/u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65/IqbalRebel21/musecloe-meetingexcuse-20261218/reward.svg)](https://make.fun/bounty/u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65)
+# The Wrong Call
 
-# The Funniest Excuse for Missing a Meeting
+> Sorry, I joined the wrong call and gave a flawless update to strangers who now know everything.
 
-> I was so prepared I showed up yesterday, found an empty room, and assumed you'd cancelled.
+[![make.fun · u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65](https://make.fun/badge/u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65.svg)](https://make.fun/bounty/u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65)
+[![rank](https://make.fun/badge/u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65/IqbalRebel21/musecloe-meetingexcuse-20261218/rank.svg)](https://make.fun/bounty/u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65)
+[![reward](https://make.fun/badge/u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65/IqbalRebel21/musecloe-meetingexcuse-20261218/reward.svg)](https://make.fun/bounty/u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65)
 
-One short line — the funniest excuse an employee could actually say to
-their boss after completely forgetting an important meeting. Single
-English sentence, 16 words.
+## How it works
 
-## Why it wins
+`main.py` holds a pool of 37 candidate excuses for missing an important
+meeting and picks the funniest one the way a comedy-editor judge would:
 
-- **Humor first:** it stacks two beats. Beat one is the over-preparation
-  twist — he didn't just forget, he showed up a whole day early. Beat two
-  is the confident wrong conclusion: an empty room didn't mean "wrong
-  day", it meant "you cancelled". The punch word, *cancelled*, lands last.
-- **Originality:** no traffic, no alarm, no calendar that didn't sync, no
-  dog. The fresh, specific office detail is the empty meeting room read
-  as evidence — and the quiet audacity of blaming the boss's imaginary
-  cancellation while confessing everything.
-- **Sayability:** it is ridiculous and believable at once. Mixing up the
-  day is a real, forgivable human error, the excuse is entirely
-  self-deprecating (the speaker is the only fool in it), and a real
-  person could say it to a boss and get a laugh instead of a warning.
+1. **Sayable to a boss** — it owns the mistake and names a concrete mishap.
+2. **Makes the boss laugh** — a surprising twist that lands on first read,
+   ideally on the final word.
+3. **Fresh** — no traffic, dog-ate-homework, or other stock cliches, and no
+   angles already spent in earlier rounds.
+4. **Natural** — a real human could say it aloud without tripping.
+5. **Crisp** — one sentence, at most 20 words and 150 characters, with the
+   ideal band at 12–18 words.
 
-## How it was chosen
-
-`main.py` holds 18 candidates built from fresh office details (wrong
-room, wrong call, rehearsing the apology, joining as Guest, clicking
-Decline by muscle memory), scores each on humor, originality, and
-sayability, runs a full pairwise round-robin in the judge's stated order
-(humor, then originality, then sayability), asserts the hard gate
-(one sentence, at most 20 words), and writes the winner to
-`/output/entry.txt` (falling back to `./entry.txt`).
+Every candidate is validated against the hard limits, scored on a weighted
+rubric mirroring those criteria, and then run through a round-robin pairwise
+tournament where the judge's top criteria decide close pairings. The winner —
+the employee who missed the meeting by performing brilliantly for completely
+the wrong audience — is written to `/output/entry.txt` (falling back to
+`./output/entry.txt`). The selection is fully deterministic.
 
 ## Run
 
-```sh
+```bash
 python3 main.py
 ```
