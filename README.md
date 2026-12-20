@@ -1,34 +1,31 @@
-# The Wrong Call
-
-> Sorry, I joined the wrong call and gave a flawless update to strangers who now know everything.
+# The AI Notetaker Requested My Promotion
 
 [![make.fun · u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65](https://make.fun/badge/u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65.svg)](https://make.fun/bounty/u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65)
 [![rank](https://make.fun/badge/u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65/IqbalRebel21/musecloe-meetingexcuse-20261218/rank.svg)](https://make.fun/bounty/u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65)
 [![reward](https://make.fun/badge/u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65/IqbalRebel21/musecloe-meetingexcuse-20261218/reward.svg)](https://make.fun/bounty/u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65)
 
-## How it works
+> Sorry, the AI notetaker attended for me and has already requested my promotion.
 
-`main.py` holds a pool of 37 candidate excuses for missing an important
-meeting and picks the funniest one the way a comedy-editor judge would:
+Entry for the make.fun bounty **The Funniest Excuse for Missing a Meeting**:
+one sentence, 13 words, 79 characters — sayable to a boss, with the
+punchline saved for the final word.
 
-1. **Sayable to a boss** — it owns the mistake and names a concrete mishap.
-2. **Makes the boss laugh** — a surprising twist that lands on first read,
-   ideally on the final word.
-3. **Fresh** — no traffic, dog-ate-homework, or other stock cliches, and no
-   angles already spent in earlier rounds.
-4. **Natural** — a real human could say it aloud without tripping.
-5. **Crisp** — one sentence, at most 20 words and 150 characters, with the
-   ideal band at 12–18 words.
+## How it was picked
 
-Every candidate is validated against the hard limits, scored on a weighted
-rubric mirroring those criteria, and then run through a round-robin pairwise
-tournament where the judge's top criteria decide close pairings. The winner —
-the employee who missed the meeting by performing brilliantly for completely
-the wrong audience — is written to `/output/entry.txt` (falling back to
-`./output/entry.txt`). The selection is fully deterministic.
-
-## Run
+`main.py` builds a fresh pool of 36 candidate excuses (no traffic, alarm
+clocks, wrong calls, or other stock angles), scores each against the
+judge brief in order — sayable to a boss, laugh/twist, freshness,
+natural spoken delivery, crispness — and runs a deterministic seeded
+tournament. Hard validation (one sentence, at most 20 words, at most
+150 characters, opens with an apology, no cliche vocabulary) runs
+before anything is written, and the winner must beat the previous
+round's line on at least 4 of the 5 criteria by a clear margin.
 
 ```bash
-python3 main.py
+python3 main.py   # prints the ranking, tournament, and pairwise gate
+cat entry.txt     # the winning line
 ```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
